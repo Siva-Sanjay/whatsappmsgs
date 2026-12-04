@@ -1,96 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script defer src="/_vercel/insights/script.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css"
-    />
-    <title>Vercel HTML Starter</title>
-    <meta
-      name="description"
-      content="High-performance HTML based website template."
-    />
-  </head>
-  <body>
-    <h1>Vercel HTML Starter</h1>
-    <p>
-      This template is a simple, but powerful single
-      <code>index.html</code> file deployed to
-      <a href="https://vercel.com">Vercel</a>. When your site is deployed, all
-      static assets (like HTML, JavaScript, CSS, images, and more) are deployed
-      globally to every
-      <a href="https://vercel.com/docs/concepts/edge-network/overview"
-        >Vercel Edge Network</a
-      >
-      region.
-    </p>
-    <h2>Simple, privacy-friendly analytics</h2>
-    <p>
-      Want to understand your visitor traffic? Vercel Analytics gives you
-      first-party, privacy-friendly traffic analytics for your HTML site. This
-      template is already configured using the following script:
-    </p>
-    <pre><code>&lt;script defer src="/_vercel/insights/script.js"&gt;&lt;/script&gt;</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/analytics">Vercel Analytics</a>.
-    </p>
-    <h2>Integrated with git</h2>
-    <p>
-      Deploying updates to your site is as simple as
-      <code>git push</code> thanks to Vercel's advanced
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-      Support for GitHub, GitLab, Bitbucket is zero-configuration, and with the
-      flexible Vercel CLI and API, you can integrate with any tool possible.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-    </p>
-    <h2>Fast <code>gzip</code> compression</h2>
-    <p>
-      To help ensure the smallest possible file sizes for your static assets,
-      the Vercel Edge Network compresses files by default using
-      <code>gzip</code>. You can also optionally use
-      <code>brotli</code> compressesion if you prefer.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/edge-network/compression"
-        >compression</a
-      >.
-    </p>
-    <h2>Advanced routing configuration</h2>
-    <p>
-      Vercel gives you a variety of ways to configure the routing of your
-      website. For example, adding redirects, rewrites, or headers to your page.
-      While you can use <code>vercel.json</code> to define these through JSON,
-      you can also express your routing configuration as code using
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-    <p>
-      Middleware runs before the
-      <a href="https://vercel.com/docs/concepts/edge-network/caching"
-        >Vercel Edge Network Cache</a
-      >, so you can configure routing exactly as your application needs. For
-      example, this template uses <code>middleware.js</code> defined in the root
-      of the repository to add additional security headers to the site:
-    </p>
-    <pre><code>referrer-policy: origin-when-cross-origin
-strict-transport-security: max-age=31536000; includeSubDomains; preload
-x-content-type-options: nosniff
-x-dns-prefetch-control: on
-x-frame-options: DENY</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Personalized Campaign</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --done: #334155;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 6px; }
+    .stats { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+    summary { cursor: pointer; font-weight: 600; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 12px 0 6px; }
+    .hint { font-size: 0.8rem; color: #38bdf8; margin-bottom: 6px; }
+    textarea {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+    .controls { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    button, .btn-send {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger { background: #ef4444; color: white; }
+
+    /* Vertical List of Rows */
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 10px;
+      gap: 12px;
+    }
+    .row.done { opacity: 0.55; background: #141c2f; }
+    .person-info { display: flex; align-items: center; gap: 12px; overflow: hidden; }
+    .index { color: var(--muted); font-size: 0.85rem; min-width: 28px; }
+    .details-col { display: flex; flex-direction: column; gap: 2px; }
+    .name { font-size: 1.05rem; font-weight: 600; color: var(--text); }
+    .number { font-size: 0.88rem; color: var(--muted); letter-spacing: 0.3px; }
+    .row.done .name, .row.done .number { text-decoration: line-through; color: var(--muted); }
+    .actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-send { background: var(--accent); color: #052e16; padding: 9px 15px; }
+    .row.done .btn-send { background: var(--done); color: var(--muted); }
+    .btn-undo { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 8px 10px; }
+  </style>
+</head>
+<body>
+
+  <h1>WhatsApp Personalized Campaign</h1>
+  <div class="stats" id="stats">0 of 0 messaged</div>
+
+  <!-- Setup Panel -->
+  <details id="setupPanel">
+    <summary>⚙️ Paste Sheet Data &amp; Edit Message Template</summary>
+    
+    <label for="msgInput">Message Template:</label>
+    <div class="hint">Use <b>{name}</b> wherever you want their name inserted (starts with "Hi {name}" by default).</div>
+    <textarea id="msgInput" rows="5" placeholder="Hi {name} 👋&#10;&#10;Check out our manifesto here 🚀"></textarea>
+
+    <label for="contactsInput">Paste 2 Columns from Excel / Google Sheets (Name &amp; Phone Number in any column order):</label>
+    <textarea id="contactsInput" rows="7" placeholder="Aaryan&#9;+91 90645 14311&#10;Adhyaay&#9;+91 63714 72720"></textarea>
+
+    <div class="controls">
+      <button class="btn-primary" onclick="saveData()">Save Contacts &amp; Message</button>
+      <button class="btn-danger" onclick="resetProgress()">Reset All Strikethroughs</button>
+    </div>
+  </details>
+
+  <!-- Vertical Button List -->
+  <div class="list" id="listContainer"></div>
+
+  <script>
+    const DEFAULT_TEMPLATE = `Hi {name} 👋\n\nCheck out our manifesto here 🚀✨`;
+    const DEFAULT_CONTACTS = [
+      { name: "Aaryan", phone: "+91 90645 14311" },
+      { name: "Adhyaay", phone: "+91 63714 72720" }
+    ];
+
+    const STORAGE_KEYS = {
+      contacts: 'wa_p_contacts',
+      template: 'wa_p_template',
+      clicked: 'wa_p_clicked'
+    };
+
+    let contacts = JSON.parse(localStorage.getItem(STORAGE_KEYS.contacts)) || DEFAULT_CONTACTS;
+    let template = localStorage.getItem(STORAGE_KEYS.template) || DEFAULT_TEMPLATE;
+    let clickedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.clicked)) || []);
+
+    document.getElementById('msgInput').value = template;
+    document.getElementById('contactsInput').value = contacts.map(c => `${c.name}\t${c.phone}`).join('\n');
+    if (contacts.length === 0) document.getElementById('setupPanel').open = true;
+
+    function parseSheetLines(rawText) {
+      const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      const seenPhones = new Set();
+
+      for (const line of lines) {
+        const parts = line.includes('\t') ? line.split('\t') : line.split(',');
+        if (parts.length < 2) continue;
+
+        const col1 = parts[0].trim();
+        const col2 = parts[1].trim();
+
+        const col1Digits = col1.replace(/\D/g, '');
+        const col2Digits = col2.replace(/\D/g, '');
+
+        let name = '';
+        let phone = '';
+
+        if (col1Digits.length >= 8 && col2Digits.length < 8) {
+          phone = col1;
+          name = col2;
+        } else {
+          name = col1;
+          phone = col2;
+        }
+
+        const cleanPhoneKey = phone.replace(/\D/g, '');
+        if (cleanPhoneKey.length >= 8 && !seenPhones.has(cleanPhoneKey)) {
+          seenPhones.add(cleanPhoneKey);
+          parsed.push({ name: name || 'there', phone });
+        }
+      }
+      return parsed;
+    }
+
+    function saveData() {
+      template = document.getElementById('msgInput').value;
+      const rawInput = document.getElementById('contactsInput').value;
+      contacts = parseSheetLines(rawInput);
+
+      localStorage.setItem(STORAGE_KEYS.template, template);
+      localStorage.setItem(STORAGE_KEYS.contacts, JSON.stringify(contacts));
+      document.getElementById('setupPanel').open = false;
+      render();
+    }
+
+    function buildWhatsAppUrl(person) {
+      const cleanDigits = person.phone.replace(/\D/g, '');
+      const personalizedMsg = template
+        .replace(/\{name\}/gi, person.name)
+        .replace(/\r\n/g, '\n');
+      const encodedText = encodeURIComponent(personalizedMsg);
+      return `https://api.whatsapp.com/send?phone=${cleanDigits}&text=${encodedText}`;
+    }
+
+    function markClicked(cleanDigits) {
+      clickedSet.add(cleanDigits);
+      localStorage.setItem(STORAGE_KEYS.clicked, JSON.stringify([...clickedSet]));
+      setTimeout(render, 150);
+    }
+
+    function toggleDone(cleanDigits) {
+      if (clickedSet.has(cleanDigits)) {
+        clickedSet.delete(cleanDigits);
+      } else {
+        clickedSet.add(cleanDigits);
+      }
+      localStorage.setItem(STORAGE_KEYS.clicked, JSON.stringify([...clickedSet]));
+      render();
+    }
+
+    function resetProgress() {
+      if (!confirm('Clear all strikethroughs and start over?')) return;
+      clickedSet.clear();
+      localStorage.setItem(STORAGE_KEYS.clicked, JSON.stringify([]));
+      render();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function render() {
+      const container = document.getElementById('listContainer');
+      container.innerHTML = '';
+
+      let doneCount = 0;
+
+      contacts.forEach((person, idx) => {
+        const cleanDigits = person.phone.replace(/\D/g, '');
+        const isDone = clickedSet.has(cleanDigits);
+        if (isDone) doneCount++;
+
+        const waHref = buildWhatsAppUrl(person);
+
+        const row = document.createElement('div');
+        row.className = `row ${isDone ? 'done' : ''}`;
+
+        row.innerHTML = `
+          <div class="person-info">
+            <span class="index">#${idx + 1}</span>
+            <div class="details-col">
+              <span class="name">${escapeHtml(person.name)}</span>
+              <span class="number">${escapeHtml(person.phone)}</span>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn-send" href="${waHref}" target="_blank" rel="noopener" onclick="markClicked('${cleanDigits}')">
+              ${isDone ? 'Sent ✓' : 'Message'}
+            </a>
+            ${isDone ? `<button class="btn-undo" title="Unmark" onclick="toggleDone('${cleanDigits}')">↩</button>` : ''}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      document.getElementById('stats').textContent = `${doneCount} of ${contacts.length} messaged`;
+    }
+
+    render();
+  </script>
+</body>
 </html>
